@@ -1,0 +1,52 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="container">
+
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-3 g-4">
+
+        @foreach (var movie in Model.Movies)
+        {
+            <div class="col">
+                <div class="card h-100 p-2">
+
+                    <div class="row fw-bold">
+                        <div class="col-2">
+                            @movie.Rank
+                        </div>
+
+                        <div class="col-7">
+                            @movie.Title
+                        </div>
+
+                        <div class="col-3 text-end">
+                            $@movie.Price
+                        </div>
+                    </div>
+
+                    <img src="@movie.ImageUri" class="card-img-top mt-2" alt="@movie.Title">
+
+                    <div class="card-body">
+
+                        <p>@movie.ReleaseDate.ToShortDateString()</p>
+
+                        <p>@movie.Genre</p>
+
+                        <a asp-page="./Details"
+                           asp-route-id="@movie.Id"
+                           class="btn btn-primary">
+                            Details
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        }
+
+    </div>
+
+</div>
